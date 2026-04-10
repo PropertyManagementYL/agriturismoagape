@@ -1,4 +1,28 @@
-﻿export const APARTMENTS = [
+﻿import olivoImg1 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_05_36.webp';
+import olivoImg2 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_15_50.webp';
+import olivoImg3 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_16_03.webp';
+import olivoImg4 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_19_04.webp';
+import olivoImg5 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_21_34.webp';
+import olivoImg6 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_29_01.webp';
+import olivoImg7 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_34_46.webp';
+import olivoImg8 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_37_13.webp';
+import olivoImg9 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_42_34.webp';
+import olivoImg10 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_02_36.webp';
+import olivoImg11 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_14_46.webp';
+import olivoImg12 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_15_56.webp';
+import olivoImg13 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_21_40.webp';
+import olivoImg14 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_23_53.webp';
+
+import rovereImg1 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_29_49.webp';
+import rovereImg2 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_31_54.webp';
+import rovereImg3 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_46_41.webp';
+import rovereImg4 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_51_15.webp';
+import rovereImg5 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_28_40.webp';
+import rovereImg6 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_31_58.webp';
+import rovereImg7 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_34_48.webp';
+import rovereImg8 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_41_07.webp';
+
+export const APARTMENTS = [
     {
         id: 'olivo',
         name: 'Agape Olivo',
@@ -14,14 +38,23 @@
             { icon: 'Utensils', label: 'Angolo Cottura' },
             { icon: 'Thermometer', label: 'Riscaldamento' },
             { icon: 'Bath', label: 'Bagno Privato' },
-            { icon: 'Coffee', label: 'Macchina del Caffe' },
+            { icon: 'Coffee', label: 'Macchina del Caffè' },
         ],
         images: [
-            { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1400&q=85', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-            { url: 'https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
+            { url: olivoImg13, category: 'Esterno' },
+            { url: olivoImg14, category: 'Esterno' },
+            { url: olivoImg9, category: 'Soggiorno' },
+            { url: olivoImg8, category: 'Soggiorno' },
+            { url: olivoImg7, category: 'Cucina' },
+            { url: olivoImg1, category: 'Camera' },
+            { url: olivoImg2, category: 'Camera' },
+            { url: olivoImg3, category: 'Camera' },
+            { url: olivoImg4, category: 'Camera' },
+            { url: olivoImg10, category: 'Camera' },
+            { url: olivoImg5, category: 'Bagno' },
+            { url: olivoImg6, category: 'Bagno' },
+            { url: olivoImg11, category: 'Bagno' },
+            { url: olivoImg12, category: 'Bagno' },
         ],
     },
     {
@@ -31,147 +64,25 @@
         pax: '2 / 4 Pax',
         guests: 4,
         bathrooms: 1,
-        desc: `Luminoso e avvolto da materiali naturali come pietra e legno. Il balcone privato vista giardino e il posto perfetto per la colazione con il canto degli uccelli. Funzionale e raffinato, ideale per soggiorni brevi di pura rigenerazione.`,
-        plus: ['Balcone privato', 'Set te e caffe', 'Bagno doccia'],
+        desc: `Luminoso e avvolto da materiali naturali come pietra e legno. Il balcone privato vista giardino è il posto perfetto per la colazione con il canto degli uccelli. Funzionale e raffinato, ideale per soggiorni brevi di pura rigenerazione.`,
+        plus: ['Balcone privato', 'Set tè e caffè', 'Bagno doccia'],
         amenities: [
             { icon: 'Wifi', label: 'Wi-Fi Veloce' },
             { icon: 'Mountain', label: 'Balcone Vista Bosco' },
             { icon: 'Utensils', label: 'Angolo Cottura' },
             { icon: 'Thermometer', label: 'Riscaldamento' },
             { icon: 'Bath', label: 'Bagno Doccia' },
-            { icon: 'Coffee', label: 'Set Te e Caffe' },
+            { icon: 'Coffee', label: 'Set Tè e Caffè' },
         ],
         images: [
-            { url: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1400&q=85', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1612965607446-25e1332775ae?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-            { url: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80', category: 'Bagno' },
-        ],
-    },
-    {
-        id: 'collina',
-        name: 'Agape Collina',
-        type: 'Appartamento',
-        pax: '2 / 4 Pax',
-        guests: 4,
-        bathrooms: 1,
-        desc: `Spazioso e ben organizzato, pensato per chi vuole vivere il territorio con calma, senza fretta. La camera separata regala privacy, mentre il balcone panoramico diventa il salotto all'aperto all'ora del tramonto. Perfetto per soggiorni lunghi.`,
-        plus: ['Camera separata', 'Balcone', 'Lavastoviglie', 'Cucina completa'],
-        amenities: [
-            { icon: 'Wifi', label: 'Wi-Fi Veloce' },
-            { icon: 'Mountain', label: 'Vista Colline' },
-            { icon: 'Utensils', label: 'Cucina Completa' },
-            { icon: 'Thermometer', label: 'Riscaldamento' },
-            { icon: 'Bath', label: 'Bagno Privato' },
-            { icon: 'Coffee', label: 'Macchina del Caffe' },
-        ],
-        images: [
-            { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=85', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-        ],
-    },
-    {
-        id: 'bosco',
-        name: 'Agape Bosco',
-        type: 'Appartamento',
-        pax: '2 / 4 Pax',
-        guests: 4,
-        bathrooms: 1,
-        desc: `Circondato dal verde del bosco, silenzioso e intimo. Dal balcone panoramico si respira il profumo dei castagni e si ascolta il silenzio della collina. Un appartamento per chi cerca un distacco autentico dalla vita quotidiana.`,
-        plus: ['Vista bosco', 'Balcone panoramico', 'Lavastoviglie'],
-        amenities: [
-            { icon: 'Wifi', label: 'Wi-Fi Veloce' },
-            { icon: 'Mountain', label: 'Vista Bosco' },
-            { icon: 'Utensils', label: 'Cucina Attrezzata' },
-            { icon: 'Thermometer', label: 'Riscaldamento' },
-            { icon: 'Bath', label: 'Bagno Privato' },
-            { icon: 'Coffee', label: 'Macchina del Caffe' },
-        ],
-        images: [
-            { url: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1400&q=85', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-        ],
-    },
-    {
-        id: 'panorama',
-        name: 'Agape Panorama',
-        type: 'Su 2 Livelli',
-        pax: '2 / 6 Pax',
-        guests: 6,
-        bathrooms: 2,
-        desc: `Sviluppato su due piani interconnessi, e l'ideale per famiglie o piccoli gruppi. La vista panoramica sulle colline e mozzafiato. Gli spazi ampi, la cucina ben attrezzata e le due zone notte indipendenti garantiscono comfort e privacy per tutti.`,
-        plus: ['2 zone notte', 'Vista panoramica', 'Cucina grande', 'Doppio accesso'],
-        amenities: [
-            { icon: 'Wifi', label: 'Wi-Fi Veloce' },
-            { icon: 'Mountain', label: 'Vista Panoramica' },
-            { icon: 'Utensils', label: 'Cucina Spaziosa' },
-            { icon: 'Thermometer', label: 'Riscaldamento' },
-            { icon: 'Bath', label: '2 Bagni' },
-            { icon: 'Coffee', label: 'Macchina del Caffe' },
-        ],
-        images: [
-            { url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-            { url: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-        ],
-    },
-    {
-        id: 'tramonto',
-        name: 'Agape Tramonto',
-        type: 'Appartamento',
-        pax: '2 / 5 Pax',
-        guests: 5,
-        bathrooms: 1,
-        desc: `Elegante e generoso negli spazi, con una terrazza privata esclusiva perfetta per ammirare i tramonti infuocati sulle colline. Gli arredi ricercati e i dettagli di qualita rendono questo appartamento un'esperienza sensoriale completa.`,
-        plus: ['Terrazza privata', 'Lavastoviglie', 'Arredi ricercati'],
-        amenities: [
-            { icon: 'Wifi', label: 'Wi-Fi Veloce' },
-            { icon: 'Mountain', label: 'Terrazza Vista Tramonto' },
-            { icon: 'Utensils', label: 'Cucina Completa' },
-            { icon: 'Wind', label: 'Aria Condizionata' },
-            { icon: 'Bath', label: 'Bagno Privato' },
-            { icon: 'Coffee', label: 'Macchina del Caffe' },
-        ],
-        images: [
-            { url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-        ],
-    },
-    {
-        id: 'garda',
-        name: 'Agape Garda',
-        type: 'Appartamento',
-        pax: '2 / 5 Pax',
-        guests: 5,
-        bathrooms: 1,
-        desc: `Ampio e luminosissimo, nato per chi vuole esplorare il Lago di Garda e tornare in un ambiente caldo e accogliente. La terrazza vista giardino e lo spazio perfetto per un aperitivo al rientro dalle escursioni. Base ideale per chi non si ferma mai.`,
-        plus: ['Terrazza vista giardino', 'Lavastoviglie', 'Luminosissimo'],
-        amenities: [
-            { icon: 'Wifi', label: 'Wi-Fi Veloce' },
-            { icon: 'Mountain', label: 'Vista Giardino' },
-            { icon: 'Utensils', label: 'Cucina Attrezzata' },
-            { icon: 'Wind', label: 'Aria Condizionata' },
-            { icon: 'Bath', label: 'Bagno Privato' },
-            { icon: 'Tv', label: 'Smart TV' },
-        ],
-        images: [
-            { url: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1400&q=85', category: 'Soggiorno' },
-            { url: 'https://images.unsplash.com/photo-1612965607446-25e1332775ae?auto=format&fit=crop&w=900&q=80', category: 'Esterno' },
-            { url: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80', category: 'Camera' },
-            { url: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80', category: 'Cucina' },
-            { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80', category: 'Soggiorno' },
+            { url: rovereImg7, category: 'Esterno' },
+            { url: rovereImg8, category: 'Natura' },
+            { url: rovereImg1, category: 'Camera' },
+            { url: rovereImg2, category: 'Camera' },
+            { url: rovereImg3, category: 'Camera' },
+            { url: rovereImg4, category: 'Camera' },
+            { url: rovereImg5, category: 'Bagno' },
+            { url: rovereImg6, category: 'Bagno' },
         ],
     },
 ]

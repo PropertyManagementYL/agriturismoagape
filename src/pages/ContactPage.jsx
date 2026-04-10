@@ -3,9 +3,9 @@ import { gsap } from 'gsap'
 import { Mail, Phone, MessageCircle, MapPin, Clock, Car } from 'lucide-react'
 
 const CONTACT_ITEMS = [
-    { Icon: Mail, label: 'Email', value: 'info@agriturismogagape.it', href: 'mailto:info@agriturismogagape.it' },
-    { Icon: Phone, label: 'Telefono', value: '+39 045 000 0000', href: 'tel:+39045000000' },
-    { Icon: MessageCircle, label: 'WhatsApp', value: '+39 345 000 0000', href: 'https://wa.me/39345000000' },
+    { Icon: Mail, label: 'Email', value: 'info@yurisperi.it', href: 'mailto:info@yurisperi.it' },
+    { Icon: Phone, label: 'Telefono', value: '+39 3889288585', href: 'tel:+393889288585' },
+    { Icon: MessageCircle, label: 'WhatsApp', value: '+39 3889288585', href: 'https://wa.me/393889288585' },
 ]
 
 const HOW_TO_REACH = [
@@ -50,76 +50,50 @@ export default function ContactPage() {
                 </p>
             </div>
 
-            {/* ── 2-column layout ───────────────────────────────────────────────── */}
-            <div ref={contentRef} className="max-w-6xl mx-auto px-6 md:px-10 py-16 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
+            {/* ── Content layout ───────────────────────────────────────────────── */}
+            <div ref={contentRef} className="max-w-4xl mx-auto px-6 md:px-10 py-16">
 
-                {/* ── LEFT: Contacts + Form ─────────────────────────────────────── */}
-                <div>
-                    {/* Contact details */}
-                    <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-7">
-                        Contatti diretti
-                    </h2>
-                    <div className="space-y-5 mb-12">
-                        {CONTACT_ITEMS.map(({ Icon, label, value, href }) => (
-                            <a
-                                key={label}
-                                href={href}
-                                className="flex items-center gap-4 group"
-                            >
-                                <div className="w-11 h-11 rounded-full bg-salvia/60 flex items-center justify-center flex-shrink-0 group-hover:bg-argilla/10 transition-colors">
-                                    <Icon className="w-4.5 h-4.5 text-oliva group-hover:text-argilla transition-colors" strokeWidth={1.5} />
-                                </div>
-                                <div>
-                                    <p className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/40">{label}</p>
-                                    <p className="font-sans text-corteccia font-medium group-hover:text-argilla transition-colors">{value}</p>
-                                </div>
-                            </a>
-                        ))}
-                    </div>
-
-                    {/* Divider */}
-                    <div className="border-t border-[#DDE4D6] mb-10" />
-
-                    {/* Contact form */}
-                    <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-7">
-                        Inviaci un messaggio
-                    </h2>
-                    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 block mb-1.5">Nome</label>
-                                <input type="text" placeholder="Mario" className="w-full bg-white border border-[#DDE4D6] rounded-xl px-4 py-3 font-sans text-sm text-corteccia placeholder:text-corteccia/30 focus:outline-none focus:ring-2 focus:ring-argilla/30 focus:border-argilla/50 transition" />
-                            </div>
-                            <div>
-                                <label className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 block mb-1.5">Cognome</label>
-                                <input type="text" placeholder="Rossi" className="w-full bg-white border border-[#DDE4D6] rounded-xl px-4 py-3 font-sans text-sm text-corteccia placeholder:text-corteccia/30 focus:outline-none focus:ring-2 focus:ring-argilla/30 focus:border-argilla/50 transition" />
-                            </div>
-                        </div>
-                        <div>
-                            <label className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 block mb-1.5">Email</label>
-                            <input type="email" placeholder="mario@esempio.it" className="w-full bg-white border border-[#DDE4D6] rounded-xl px-4 py-3 font-sans text-sm text-corteccia placeholder:text-corteccia/30 focus:outline-none focus:ring-2 focus:ring-argilla/30 focus:border-argilla/50 transition" />
-                        </div>
-                        <div>
-                            <label className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 block mb-1.5">Messaggio</label>
-                            <textarea rows={5} placeholder="Vorrei informazioni su..." className="w-full bg-white border border-[#DDE4D6] rounded-xl px-4 py-3 font-sans text-sm text-corteccia placeholder:text-corteccia/30 focus:outline-none focus:ring-2 focus:ring-argilla/30 focus:border-argilla/50 transition resize-none" />
-                        </div>
-                        <button type="submit" className="magnetic-btn w-full bg-oliva text-panna font-heading font-semibold text-sm py-4 rounded-xl shadow-lg hover:bg-[#24472f] transition-colors">
-                            Invia Messaggio
-                        </button>
-                    </form>
-                </div>
-
-                {/* ── RIGHT: Map + How to Reach ────────────────────────────────── */}
-                <div>
+                {/* ── Address & Map ────────────────────────────────── */}
+                <div className="mb-16">
                     <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-7">
                         Dove siamo
                     </h2>
 
+                    <div className="flex flex-col md:flex-row gap-8 items-start mb-8">
+                        {/* Address */}
+                        <div className="flex-1 flex items-start gap-3 p-6 rounded-2xl bg-salvia/40 w-full">
+                            <MapPin className="w-5 h-5 text-argilla mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                            <div>
+                                <p className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 mb-2">Indirizzo locale</p>
+                                <p className="font-sans text-corteccia font-medium text-base leading-relaxed">
+                                    Località Pazzon, via Feniletti, 170<br />
+                                    37013 Caprino Veronese (VR)<br />
+                                    Italia
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* How to reach */}
+                        <div className="flex-1 w-full">
+                            <h3 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-5">
+                                Come raggiungerci
+                            </h3>
+                            <div className="space-y-4">
+                                {HOW_TO_REACH.map(({ Icon, text }, i) => (
+                                    <div key={i} className="flex items-start gap-3">
+                                        <Icon className="w-4 h-4 text-oliva mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                                        <p className="font-sans text-sm text-corteccia/75">{text}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Map embed placeholder */}
-                    <div className="rounded-2xl overflow-hidden mb-8 shadow-md" style={{ height: '340px' }}>
+                    <div className="rounded-2xl overflow-hidden shadow-md" style={{ height: '400px' }}>
                         <iframe
                             title="Posizione Agriturismo Agape"
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d88817.42!2d10.8!3d45.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmFscG9saWNlbGxh!5e0!3m2!1sit!2sit!4v1"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22326.440183994244!2d10.791389043239016!3d45.61456205998716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4781f749ee04f8ad%3A0xed8ffc480459458b!2sAgriturismo%20Agape!5e0!3m2!1sit!2sit!4v1772546626038!5m2!1sit!2sit"
                             width="100%"
                             height="100%"
                             style={{ border: 0, filter: 'saturate(0.7) contrast(1.05)' }}
@@ -128,30 +102,28 @@ export default function ContactPage() {
                             referrerPolicy="no-referrer-when-downgrade"
                         />
                     </div>
+                </div>
 
-                    {/* Address */}
-                    <div className="flex items-start gap-3 mb-8 p-5 rounded-2xl bg-salvia/40">
-                        <MapPin className="w-4.5 h-4.5 text-argilla mt-0.5 flex-shrink-0" strokeWidth={1.5} />
-                        <div>
-                            <p className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/50 mb-1">Indirizzo</p>
-                            <p className="font-sans text-corteccia font-medium text-sm leading-relaxed">
-                                Via delle Colline, 12<br />
-                                37020 Marano di Valpolicella (VR)<br />
-                                Italia
-                            </p>
-                        </div>
-                    </div>
+                <div className="border-t border-[#DDE4D6] mb-16" />
 
-                    {/* How to reach */}
-                    <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-5">
-                        Come raggiungerci
+                {/* ── Contacts ─────────────────────────────────────── */}
+                <div>
+                    <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-7">
+                        Mettiti in contatto qui
                     </h2>
-                    <div className="space-y-4">
-                        {HOW_TO_REACH.map(({ Icon, text }, i) => (
-                            <div key={i} className="flex items-start gap-3">
-                                <Icon className="w-4 h-4 text-oliva mt-0.5 flex-shrink-0" strokeWidth={1.5} />
-                                <p className="font-sans text-sm text-corteccia/75">{text}</p>
-                            </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {CONTACT_ITEMS.map(({ Icon, label, value, href }) => (
+                            <a
+                                key={label}
+                                href={href}
+                                className="flex flex-col items-center text-center p-8 rounded-2xl bg-white border border-[#DDE4D6]/60 group hover:border-argilla/30 transition-all shadow-sm hover:shadow-md"
+                            >
+                                <div className="w-14 h-14 rounded-full bg-salvia/40 flex items-center justify-center mb-5 group-hover:bg-argilla/10 transition-colors">
+                                    <Icon className="w-6 h-6 text-oliva group-hover:text-argilla transition-colors" strokeWidth={1.5} />
+                                </div>
+                                <p className="font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia/40 mb-2">{label}</p>
+                                <p className="font-sans text-corteccia font-medium group-hover:text-argilla transition-colors">{value}</p>
+                            </a>
                         ))}
                     </div>
                 </div>

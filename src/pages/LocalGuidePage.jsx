@@ -3,6 +3,15 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Plane, Train, Bus, Clock, MapPin, Mountain, Bike, Waves, UtensilsCrossed, Landmark, ChevronRight } from 'lucide-react'
 
+import baiaStancaImg from '../assets/webp4/Baia Stanca.webp';
+import fieraMontebaldinaImg from '../assets/webp4/Fiera Montebaldina.webp';
+import funiviaImg from '../assets/webp4/Funivia.webp';
+import hortusEuropaeImg from '../assets/webp4/Hortus Europae.webp';
+import platanoImg from '../assets/webp4/Il Platano dei 100 Bersaglieri.webp';
+import lidoBrancolinoImg from '../assets/webp4/Lido Bagni Brancolino.webp';
+import santuarioImg from '../assets/webp4/Santuario della Madonna della Corona.webp';
+import spiaggiaGiamaicaImg from '../assets/webp4/Spiaggia Giamaica.webp';
+
 gsap.registerPlugin(ScrollTrigger)
 
 // ── Data ──────────────────────────────────────────────────────────────────────
@@ -101,19 +110,19 @@ const BEACHES = [
         name: 'Lido Bagni Brancolino',
         location: 'Torri del Benaco',
         note: 'Ideale per famiglie: ghiaia fine, parcheggio e bar.',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+        image: lidoBrancolinoImg,
     },
     {
         name: 'Baia Stanca',
         location: 'Torri del Benaco',
         note: 'Insenatura di sassi chiari. Noleggio lettini e tavole da SUP.',
-        image: 'https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=800&q=80',
+        image: baiaStancaImg,
     },
     {
         name: 'Spiaggia Giamaica',
         location: 'Sirmione',
         note: 'Lastroni di roccia bianca sott\'acqua, colore azzurro caraibico.',
-        image: 'https://images.unsplash.com/photo-1507823690283-48b0929e727f?auto=format&fit=crop&w=800&q=80',
+        image: spiaggiaGiamaicaImg,
     },
 ]
 
@@ -152,12 +161,12 @@ const CULTURE = [
     {
         name: 'Il Platano dei 100 Bersaglieri',
         note: 'Il platano più grande d\'Italia, piantato nel 1370. Nel 1937, 100 bersaglieri si nascosero tra i suoi rami durante un\'esercitazione.',
-        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+        image: platanoImg,
     },
     {
         name: 'Santuario della Madonna della Corona',
         note: 'Incastonato nella roccia a strapiombo sulla Val d\'Adige. Uno dei santuari più audaci del mondo.',
-        image: 'https://images.unsplash.com/photo-1548625149-720f89067598?auto=format&fit=crop&w=800&q=80',
+        image: santuarioImg,
     },
 ]
 
@@ -405,7 +414,7 @@ export default function LocalGuidePage() {
                     <FadeIn delay={0.05}>
                         <div className="relative overflow-hidden rounded-3xl mb-14 shadow-lg" style={{ height: 'clamp(260px, 38vw, 480px)' }}>
                             <img
-                                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85"
+                                src={hortusEuropaeImg}
                                 alt="Monte Baldo trekking"
                                 className="w-full h-full object-cover"
                                 loading="lazy"
@@ -484,7 +493,7 @@ export default function LocalGuidePage() {
                     <FadeIn>
                         <div className="relative overflow-hidden rounded-2xl shadow-md">
                             <img
-                                src="https://images.unsplash.com/photo-1438109382753-8368e7e1d7f7?auto=format&fit=crop&w=1400&q=85"
+                                src={funiviaImg}
                                 alt="Funivia Malcesine Monte Baldo"
                                 className="w-full h-56 object-cover"
                                 loading="lazy"
@@ -615,9 +624,9 @@ export default function LocalGuidePage() {
                         {/* Fiera */}
                         <FadeIn delay={0.15}>
                             <div className="relative overflow-hidden rounded-2xl bg-oliva p-8 text-white h-full min-h-[280px] flex flex-col justify-between shadow-lg">
-                                <div className="absolute inset-0 opacity-[0.08]">
+                                <div className="absolute inset-0 opacity-[0.25]">
                                     <img
-                                        src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80"
+                                        src={fieraMontebaldinaImg}
                                         alt="Fiera Montebaldina"
                                         className="w-full h-full object-cover"
                                         loading="lazy"

@@ -2,26 +2,30 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+import silenceImg from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_34_48.webp';
+import authenticityImg from '../assets/webp/ChatGPT Image 1 mar 2026, 17_05_36.webp';
+import natureImg from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_41_07.webp';
+
 const VALUES = [
     {
         num: '01',
         title: 'Silenzio',
         body: 'Crediamo nel potere rigenerante del silenzio. Qui il rumore del mondo resta fuori, e il tempo trova il suo ritmo naturale.',
-        image: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80',
+        image: silenceImg,
         tag: 'Quiete & Rigenerazione',
     },
     {
         num: '02',
         title: 'Autenticità',
         body: 'Ogni pietra, ogni trave racconta una storia vera. Niente artifici, solo sostanza — un luogo che esiste da prima del turismo.',
-        image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
+        image: authenticityImg,
         tag: 'Carattere & Storia',
     },
     {
         num: '03',
         title: 'Natura',
         body: 'Siamo ospiti del bosco, non il contrario. La natura è la nostra guida: stagioni, luce, colori — ogni giorno diverso.',
-        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80',
+        image: natureImg,
         tag: 'Ecosistema & Vita',
     },
 ]

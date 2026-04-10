@@ -4,44 +4,49 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
 
+import espImg1 from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_03_06.webp';
+import espImg2 from '../assets/webp3/hf_20260120_174717_4917f349-8fec-4c0e-8f76-a8420e6b9888 (2) (1).webp';
+import espImg3 from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_01_57.webp';
+import espImg4 from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_00_55.webp';
+
 gsap.registerPlugin(ScrollTrigger)
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 const BLOCKS = [
     {
-        id: 'boschi',
-        label: 'Direttamente dalla struttura',
-        title: 'Natura & Boschi',
-        text: "Appena fuori dalla porta, sentieri tra i boschi vi invitano a perdervi nel silenzio. Passeggiate semplici e rigeneranti vi porteranno tra querce, castagni e prati selvatici, dove non e raro avvistare caprioli, volpi e rapaci in volo.",
-        tags: ['Passeggiate nel bosco', 'Birdwatching', 'Osservazione della fauna', 'Raccolta erbe'],
-        img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85',
-        flip: false,
-    },
-    {
-        id: 'garda',
-        label: 'A soli 10 minuti',
-        title: 'Lago di Garda',
-        text: "Il piu grande lago d'Italia vi aspetta a pochi chilometri. Borghi pittoreschi come Malcesine, Torri del Benaco e Lazise offrono scorci da cartolina, spiagge tranquille e una tradizione gastronomica unica.",
-        tags: ['Spiagge e relax', 'Piste ciclabili', 'Borghi storici', 'Navigazione'],
-        img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85',
-        flip: true,
-    },
-    {
-        id: 'baldo',
-        label: 'Il giardino botanico d\'Europa',
-        title: 'Monte Baldo',
-        text: "Conosciuto per la sua straordinaria biodiversita, il Monte Baldo e un paradiso per gli amanti del trekking. La funivia da Malcesine vi porta in quota comodamente, regalandovi panorami mozzafiato.",
-        tags: ['Trekking', 'Funivia panoramica', 'Parapendio', 'Mountain bike'],
-        img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=85',
+        id: 'incontri',
+        label: 'principali distanze',
+        title: 'INCONTRI EMOZIONANTI',
+        text: "Goditi una rilassante passeggiata nei nostri boschi, caratterizzati da una grande varietà di fauna selvatica: potrai incontrare caprioli, scoiattoli e la nostra simpatica volpe.",
+        tags: ['Passeggiate nel bosco', 'Birdwatching', 'Osservazione della fauna', 'Natura'],
+        img: espImg1,
         flip: false,
     },
     {
         id: 'verona',
-        label: 'A 30 minuti — Patrimonio UNESCO',
-        title: 'Verona',
-        text: "La citta di Romeo e Giulietta e un gioiello a breve distanza. L'Arena, la Casa di Giulietta, Piazza delle Erbe: un tuffo nella storia, nell'arte e nella cultura.",
-        tags: ['Arena di Verona', 'Casa di Giulietta', 'Shopping', 'Gastronomia'],
-        img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=85',
+        label: 'principali distanze',
+        title: 'ALLA SCOPERTA DI VERONA',
+        text: "Verona è una città di storia, cultura e mondanità, dichiarata Patrimonio Mondiale dell'UNESCO. È famosa in tutto il mondo come patria di Romeo e Giulietta, ma ha anche molto da offrire: dalla vivace scena operistica all'enogastronomia tradizionale, i suoi territori urbani ed extraurbani sono ricchi di tesori culturali. È un luogo di grandi tradizioni che non si può perdere.",
+        tags: ['Storia e Cultura', 'Patrimonio UNESCO', 'Enogastronomia', 'Opera'],
+        img: espImg2,
+        flip: true,
+    },
+    {
+        id: 'garda',
+        label: 'principali distanze',
+        title: 'PAESAGGI DEL LAGO DI GARDA',
+        text: "Tra le sue sponde sorgono innumerevoli città interessanti e borghi con maestosi castelli. Non mancano i punti panoramici con vista sul lago raggiungibili con percorsi a piedi o in bici. Poi come dimenticare i parchi della sponda veronese, un’area di divertimento per tutti, grandi e piccini.",
+        tags: ['Borghi e Castelli', 'Punti Panoramici', 'Bici e Trekking', 'Parchi Divertimento'],
+        img: espImg3,
+        flip: false,
+    },
+    {
+        id: 'boschi',
+        label: 'principali distanze',
+        title: 'PASSEGGIATE NEI BOSCHI',
+        text: "Immergiti nei fitti boschi del Parco Naturale del Monte Baldo. Un vero paradiso per gli amanti delle escursioni, del trekking e delle passeggiate da fare su sentieri panoramici con vista sul lago di Garda. Un'escursione giornaliera ti darà l'opportunità di godere del panorama in una delle caratteristiche malghe, degustando i prodotti tipici locali.",
+        tags: ['Escursioni', 'Trekking panoramico', 'Monte Baldo', 'Malghe e Degustazioni'],
+        img: espImg4,
         flip: true,
     },
 ]
@@ -158,7 +163,7 @@ export default function TerritorioPage() {
                 <div className="flex items-center gap-4 mb-5">
                     <div className="w-10 h-px bg-argilla" />
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
-                        Esplora i dintorni
+                        SCOPRI
                     </span>
                 </div>
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -167,7 +172,7 @@ export default function TerritorioPage() {
                             className="font-display-italic text-corteccia leading-none mb-3"
                             style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
                         >
-                            Il Territorio
+                            ESPERIENZE
                         </h1>
                         <p className="font-sans text-corteccia/60 text-lg max-w-md leading-relaxed">
                             Boschi, lago, montagna e cultura — tutto a portata di mano dall'agriturismo.

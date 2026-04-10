@@ -2,6 +2,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ScrollToTop from './components/ScrollToTop'
+import PromoBar from './components/PromoBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
@@ -34,6 +35,7 @@ export default function App() {
     <BrowserRouter>
       <NoiseOverlay />
       <ScrollToTop />
+      <PromoBar />
       <Navbar />
 
       <Routes>

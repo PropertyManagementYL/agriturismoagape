@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const FOOTER_NAV = [
     { label: 'Gli Appartamenti', href: '/appartamenti' },
-    { label: 'Il Territorio', href: '/territorio' },
+    { label: 'Esperienze', href: '/territorio' },
     { label: 'La Galleria', href: '/galleria' },
     { label: 'Guida Locale', href: '/local-guide' },
     { label: 'Contattaci', href: '/contatti' },
@@ -78,7 +78,7 @@ function getCtaContent(pathname) {
                 line1: 'Pronto a rallentare',
                 line2: 'il ritmo?',
                 label: 'Richiedi disponibilità',
-                href: 'mailto:info@agriturismogagape.it',
+                href: 'mailto:info@yurisperi.it',
                 external: true,
             }
     }
@@ -166,7 +166,7 @@ export default function Footer() {
                     </p>
                     <div className="flex items-center gap-3 mt-2">
                         <a
-                            href="https://instagram.com"
+                            href="https://www.instagram.com/agri.turismoagape/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-10 h-10 rounded-full border border-panna/20 flex items-center justify-center text-panna/60 hover:text-argilla hover:border-argilla transition-colors duration-300"
@@ -198,22 +198,22 @@ export default function Footer() {
                         Contatti
                     </span>
                     <a
-                        href="tel:+390000000000"
+                        href="tel:+393889288585"
                         className="flex items-center gap-3 font-sans text-sm text-panna/60 hover:text-argilla transition-colors duration-300"
                     >
                         <Phone className="w-4 h-4" />
-                        +39 000 000 0000
+                        +39 3889288585
                     </a>
                     <a
-                        href="mailto:info@agriturismogagape.it"
+                        href="mailto:info@yurisperi.it"
                         className="flex items-center gap-3 font-sans text-sm text-panna/60 hover:text-argilla transition-colors duration-300"
                     >
                         <Mail className="w-4 h-4" />
-                        info@agriturismogagape.it
+                        info@yurisperi.it
                     </a>
                     <div className="flex items-start gap-3 font-sans text-sm text-panna/60">
                         <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                        <span>Lago di Garda, Verona, Italia</span>
+                        <span>Località Pazzon, via Feniletti, 170<br />Caprino Veronese, Italia</span>
                     </div>
                 </div>
             </div>

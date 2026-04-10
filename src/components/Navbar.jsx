@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 
 const NAV_LINKS = [
     { label: 'Appartamenti', to: '/appartamenti' },
-    { label: 'Il Territorio', to: '/territorio' },
+    { label: 'Esperienze', to: '/territorio' },
     { label: 'Galleria', to: '/galleria' },
     { label: 'Guida Locale', to: '/local-guide' },
     { label: 'Contatti', to: '/contatti' },
@@ -48,7 +48,7 @@ export default function Navbar() {
 
             <header
                 ref={headerRef}
-                className="fixed top-0 left-0 right-0 flex justify-center pt-5 px-4"
+                className="fixed top-[40px] left-0 right-0 flex justify-center pt-5 px-4"
                 style={{
                     zIndex: 9999,
                     transform: 'translateY(0)',

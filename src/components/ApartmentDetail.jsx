@@ -311,7 +311,7 @@ export default function ApartmentDetail({ apartment, onClose }) {
 
                                     {/* CTA */}
                                     <a
-                                        href={`mailto:info@agriturismogagape.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
+                                        href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
                                         className="magnetic-btn block w-full text-center bg-oliva text-panna font-heading font-semibold text-sm py-4 rounded-xl shadow-lg hover:bg-[#24472f] transition-colors duration-300 mb-4"
                                     >
                                         Verifica Disponibilità
@@ -340,7 +340,7 @@ export default function ApartmentDetail({ apartment, onClose }) {
                     <p className="font-heading font-bold text-xl text-corteccia">Richiedi prezzo</p>
                 </div>
                 <a
-                    href={`mailto:info@agriturismogagape.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
+                    href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
                     className="magnetic-btn flex-shrink-0 bg-oliva text-panna font-heading font-semibold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-[#24472f] transition-colors duration-300"
                 >
                     Verifica Disponibilità

@@ -2,35 +2,64 @@
 import { gsap } from 'gsap'
 import Lightbox from '../components/Lightbox'
 
+import w1_17_05_36 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_05_36.webp';
+import w1_17_15_50 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_15_50.webp';
+import w1_17_16_03 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_16_03.webp';
+import w1_17_19_04 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_19_04.webp';
+import w1_17_21_34 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_21_34.webp';
+import w1_17_29_01 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_29_01.webp';
+import w1_17_34_46 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_34_46.webp';
+import w1_17_37_13 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_37_13.webp';
+import w1_17_42_34 from '../assets/webp/ChatGPT Image 1 mar 2026, 17_42_34.webp';
+import w1_18_02_36 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_02_36.webp';
+import w1_18_14_46 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_14_46.webp';
+import w1_18_15_56 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_15_56.webp';
+import w1_18_21_40 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_21_40.webp';
+import w1_18_23_53 from '../assets/webp/ChatGPT Image 1 mar 2026, 18_23_53.webp';
+
+import w2_18_29_49 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_29_49.webp';
+import w2_18_31_54 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_31_54.webp';
+import w2_18_46_41 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_46_41.webp';
+import w2_18_51_15 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-18_51_15.webp';
+import w2_20_28_40 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_28_40.webp';
+import w2_20_31_58 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_31_58.webp';
+import w2_20_34_48 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_34_48.webp';
+import w2_20_41_07 from '../assets/webp2/ChatGPT-Image-1-mar-2026_-20_41_07.webp';
+
+import w3_14_03_06 from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_03_06.webp';
+import w3_14_00_55 from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_00_55.webp';
 // ── Gallery data ─────────────────────────────────────────────────────────────
 const ALL_IMAGES = [
     // Esterni
-    { url: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80', category: 'Esterni' },
-    { url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80', category: 'Esterni' },
-    { url: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80', category: 'Esterni' },
-    { url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80', category: 'Natura' },
-    { url: 'https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=900&q=80', category: 'Esterni' },
-    { url: 'https://images.unsplash.com/photo-1612965607446-25e1332775ae?auto=format&fit=crop&w=900&q=80', category: 'Esterni' },
+    { url: w1_17_05_36, category: 'Esterni' },
+    { url: w1_18_21_40, category: 'Esterni' },
+    { url: w1_18_23_53, category: 'Esterni' },
+    { url: w2_20_34_48, category: 'Esterni' },
     // Interni
-    { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
-    { url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80', category: 'Interni' },
+    { url: w1_17_15_50, category: 'Interni' },
+    { url: w1_17_16_03, category: 'Interni' },
+    { url: w1_17_19_04, category: 'Interni' },
+    { url: w1_17_21_34, category: 'Interni' },
+    { url: w1_17_29_01, category: 'Interni' },
+    { url: w1_17_34_46, category: 'Interni' },
+    { url: w1_17_37_13, category: 'Interni' },
+    { url: w1_17_42_34, category: 'Interni' },
+    { url: w1_18_02_36, category: 'Interni' },
+    { url: w1_18_14_46, category: 'Interni' },
+    { url: w1_18_15_56, category: 'Interni' },
+    { url: w2_18_29_49, category: 'Interni' },
+    { url: w2_18_31_54, category: 'Interni' },
+    { url: w2_18_46_41, category: 'Interni' },
+    { url: w2_18_51_15, category: 'Interni' },
+    { url: w2_20_28_40, category: 'Interni' },
+    { url: w2_20_31_58, category: 'Interni' },
     // Natura
-    { url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80', category: 'Natura' },
-    { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80', category: 'Natura' },
-    { url: 'https://images.unsplash.com/photo-1583500557469-1fe1ad82a0f6?auto=format&fit=crop&w=900&q=80', category: 'Natura' },
-    { url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80', category: 'Natura' },
-    // Cucina / Sapori
-    { url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80', category: 'Sapori' },
-    { url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80', category: 'Sapori' },
-    { url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80', category: 'Sapori' },
+    { url: w2_20_41_07, category: 'Natura' },
+    { url: w3_14_03_06, category: 'Natura' },
+    { url: w3_14_00_55, category: 'Natura' },
 ]
 
-const FILTERS = ['Tutti', 'Esterni', 'Interni', 'Natura', 'Sapori']
+const FILTERS = ['Tutti', 'Esterni', 'Interni', 'Natura']
 
 // Column heights for masonry — approximate distribution
 const COLUMNS = 3

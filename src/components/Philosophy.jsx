@@ -2,7 +2,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const MANIFESTO = `Una famiglia, una passione, un luogo dove il tempo trova il suo ritmo naturale. Agriturismo Agape è nato dalla volontà di trasformare un antico casale in pietra in un luogo di accoglienza autentica. "Agape" — dal greco, amore incondizionato — racconta l'essenza del nostro progetto. La ristrutturazione ha preservato l'anima della struttura: pietre a vista, travi in legno, il profumo del bosco che entra dalle finestre. Ogni mattina, il sole illumina le colline e il silenzio racconta storie antiche.`
+const MANIFESTO = `Benvenuti all’Agriturismo Agape, un luogo autentico dove rallentare e riscoprire il piacere della natura. Immerso nella tranquillità della campagna, offre alloggi accoglienti all’interno della nostra azienda agricola a conduzione familiare. Qui potrete vivere un’esperienza genuina, assaporando prodotti biologici e a chilometro zero, frutto del nostro lavoro e della nostra passione. Da generazioni accogliamo ogni ospite con calore, trasformando ogni soggiorno in un ricordo speciale.`
 
 export default function Philosophy() {
     const sectionRef = useRef(null)

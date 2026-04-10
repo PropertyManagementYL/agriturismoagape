@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Users, Bath } from 'lucide-react'
 import { APARTMENTS } from '../data/apartments'
 
 function ApartmentCard({ apt, index }) {
@@ -16,10 +16,10 @@ function ApartmentCard({ apt, index }) {
                     start: 'top 88%',
                     once: true,
                 },
-                y: 50,
+                y: 60,
                 opacity: 0,
-                duration: 0.8,
-                delay: (index % 3) * 0.12,
+                duration: 0.9,
+                delay: index * 0.18,
                 ease: 'power3.out',
             })
         }, cardRef)
@@ -27,23 +27,27 @@ function ApartmentCard({ apt, index }) {
     }, [index])
 
     return (
-        <div ref={cardRef} className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500">
-            {/* Image */}
+        <div
+            ref={cardRef}
+            className="group flex flex-col lg:flex-row bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-500"
+        >
+            {/* Image — occupa metà larghezza su desktop */}
             <Link
                 to={`/appartamenti/${apt.id}`}
-                className="relative overflow-hidden block"
-                style={{ aspectRatio: '4/3' }}
+                className="relative overflow-hidden block flex-shrink-0 lg:w-1/2"
+                style={{ minHeight: '340px' }}
             >
                 <img
                     src={apt.images[0].url}
                     alt={apt.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     loading="lazy"
+                    style={{ position: 'absolute', inset: 0 }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-corteccia/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-corteccia/10" />
 
                 {/* Type badge */}
-                <span className="absolute top-4 left-4 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-white/90 backdrop-blur text-corteccia px-3 py-1.5 rounded-full">
+                <span className="absolute top-5 left-5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-white/90 backdrop-blur text-corteccia px-3 py-1.5 rounded-full">
                     {apt.type}
                 </span>
 
@@ -56,46 +60,61 @@ function ApartmentCard({ apt, index }) {
             </Link>
 
             {/* Content */}
-            <div className="flex flex-col flex-1 p-6 gap-4">
-                {/* Name + pax */}
-                <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col flex-1 p-8 lg:p-10 gap-6 justify-center">
+                {/* Name + meta */}
+                <div>
                     <h3
-                        className="font-display-italic text-corteccia leading-none"
-                        style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)' }}
+                        className="font-display-italic text-corteccia leading-none mb-3"
+                        style={{ fontSize: 'clamp(2rem, 3vw, 2.8rem)' }}
                     >
                         {apt.name}
                     </h3>
-                    <p className="font-heading text-xs font-bold tracking-widest uppercase text-corteccia/50 pt-1 flex-shrink-0">
-                        {apt.pax}
-                    </p>
+                    <div className="flex items-center gap-4">
+                        <span className="flex items-center gap-1.5 font-heading text-xs text-corteccia/50 font-semibold tracking-wide uppercase">
+                            <Users className="w-3.5 h-3.5" strokeWidth={2} />
+                            {apt.pax}
+                        </span>
+                        <span className="flex items-center gap-1.5 font-heading text-xs text-corteccia/50 font-semibold tracking-wide uppercase">
+                            <Bath className="w-3.5 h-3.5" strokeWidth={2} />
+                            {apt.bathrooms} {apt.bathrooms === 1 ? 'bagno' : 'bagni'}
+                        </span>
+                    </div>
                 </div>
 
-                {/* Description */}
-                <p className="font-sans text-corteccia/60 text-sm leading-relaxed line-clamp-2 flex-1">
+                {/* Description — completa, no line-clamp */}
+                <p className="font-sans text-corteccia/60 text-base leading-relaxed">
                     {apt.desc}
                 </p>
 
-                {/* Badges + CTA */}
-                <div className="flex items-end justify-between gap-3 flex-wrap">
-                    <div className="flex flex-wrap gap-1.5">
-                        {apt.plus.slice(0, 3).map((tag) => (
-                            <span
-                                key={tag}
-                                className="font-heading text-[10px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full"
-                                style={{ background: '#DDE4D6', color: '#1C1E1D' }}
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
+                {/* All badges */}
+                <div className="flex flex-wrap gap-2">
+                    {apt.plus.map((tag) => (
+                        <span
+                            key={tag}
+                            className="font-heading text-[10px] font-semibold tracking-wide uppercase px-3 py-1.5 rounded-full"
+                            style={{ background: '#DDE4D6', color: '#1C1E1D' }}
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
 
+                {/* CTAs */}
+                <div className="flex items-center gap-4 flex-wrap">
+                    <Link
+                        to={`/appartamenti/${apt.id}`}
+                        className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-corteccia/60 hover:text-argilla transition-colors duration-300"
+                    >
+                        Scopri di più
+                        <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+                    </Link>
                     <a
                         href="https://www.booking.com/hotel/it/agriturismo-agape.html"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="magnetic-btn flex-shrink-0 inline-flex items-center gap-2 bg-argilla text-white font-heading text-xs font-semibold px-5 py-3 rounded-full shadow-lg hover:bg-[#24472f] transition-colors duration-300 whitespace-nowrap"
+                        className="magnetic-btn inline-flex items-center gap-2 bg-argilla text-white font-heading text-sm font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-[#24472f] transition-colors duration-300"
                     >
-                        Prenota
+                        Prenota ora
                         <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
                     </a>
                 </div>
@@ -122,9 +141,6 @@ export default function Apartments() {
             })
         }, headerRef)
 
-        // Forza il ricalcolo di tutti gli ScrollTrigger dopo che le immagini
-        // lazy hanno espanso il layout — senza questo Experiences.jsx calcola
-        // il proprio pin.start prima che Apartments abbia la sua altezza finale.
         const t = setTimeout(() => ScrollTrigger.refresh(), 200)
 
         return () => {
@@ -136,42 +152,29 @@ export default function Apartments() {
     return (
         <section id="appartamenti" className="bg-panna py-24">
             {/* Header */}
-            <div ref={headerRef} className="max-w-7xl mx-auto px-8 mb-14">
-                <div className="flex items-end justify-between gap-8 flex-wrap">
-                    <div>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="w-10 h-px bg-argilla" />
-                            <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
-                                La Collezione
-                            </span>
-                        </div>
-                        <h2
-                            className="font-heading font-bold text-corteccia leading-none tracking-tight"
-                            style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}
-                        >
-                            Gli{' '}
-                            <span className="font-display-italic font-normal text-oliva">
-                                Appartamenti
-                            </span>
-                        </h2>
-                    </div>
-                    <Link
-                        to="/appartamenti"
-                        className="magnetic-btn inline-flex items-center gap-2 font-heading text-sm font-semibold text-corteccia/60 hover:text-argilla transition-colors duration-300"
-                    >
-                        Vedi tutti
-                        <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-                    </Link>
+            <div ref={headerRef} className="max-w-6xl mx-auto px-8 mb-14">
+                <div className="flex items-center gap-4 mb-4">
+                    <div className="w-10 h-px bg-argilla" />
+                    <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
+                        La Collezione
+                    </span>
                 </div>
+                <h2
+                    className="font-heading font-bold text-corteccia leading-none tracking-tight"
+                    style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}
+                >
+                    Gli{' '}
+                    <span className="font-display-italic font-normal text-oliva">
+                        Appartamenti
+                    </span>
+                </h2>
             </div>
 
-            {/* Grid */}
-            <div className="max-w-7xl mx-auto px-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {APARTMENTS.map((apt, i) => (
-                        <ApartmentCard key={apt.id} apt={apt} index={i} />
-                    ))}
-                </div>
+            {/* Stack verticale delle 2 card */}
+            <div className="max-w-6xl mx-auto px-8 flex flex-col gap-8">
+                {APARTMENTS.map((apt, i) => (
+                    <ApartmentCard key={apt.id} apt={apt} index={i} />
+                ))}
             </div>
         </section>
     )

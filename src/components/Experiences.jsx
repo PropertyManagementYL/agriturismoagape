@@ -3,6 +3,11 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MapPin } from 'lucide-react'
 
+import espBoschi from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_00_55.webp';
+import espGarda from '../assets/webp3/ChatGPT Image 3 mar 2026, 14_01_57.webp';
+import espBaldo from '../assets/webp4/Hortus Europae.webp';
+import espVerona from '../assets/webp3/hf_20260120_174717_4917f349-8fec-4c0e-8f76-a8420e6b9888 (2) (1).webp';
+
 const EXPERIENCES = [
     {
         id: 'natura',
@@ -10,7 +15,7 @@ const EXPERIENCES = [
         title: 'Natura & Boschi',
         subtitle: 'A portata di mano',
         desc: 'Direttamente dalla struttura. Passeggiate semplici e rigeneranti tra querce e castagni. Birdwatching, raccolta erbe.',
-        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=85',
+        image: espBoschi,
         bg: '#2d3e2f',
     },
     {
@@ -19,7 +24,7 @@ const EXPERIENCES = [
         title: 'Lago di Garda',
         subtitle: 'A soli 10 minuti',
         desc: "Borghi pittoreschi come Malcesine, spiagge e relax, navigazione sul lago più grande d'Italia.",
-        image: 'https://images.unsplash.com/photo-1438109382753-8368e7e1d7f7?auto=format&fit=crop&w=1920&q=85',
+        image: espGarda,
         bg: '#1e2e3e',
     },
     {
@@ -28,7 +33,7 @@ const EXPERIENCES = [
         title: 'Monte Baldo',
         subtitle: "Il giardino botanico d'Europa",
         desc: "Paradiso del trekking, funivia panoramica, parapendio. Un'esperienza da cartolina sopra le nuvole.",
-        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85',
+        image: espBaldo,
         bg: '#2d3828',
     },
     {
@@ -37,7 +42,7 @@ const EXPERIENCES = [
         title: 'Verona',
         subtitle: 'A 30 minuti — Patrimonio UNESCO',
         desc: "La città di Romeo e Giulietta, l'Arena, storia e cultura millenaria. Un salto nel cuore della romanità.",
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=85',
+        image: espVerona,
         bg: '#3a2218',
     },
 ]
