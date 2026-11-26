@@ -2,7 +2,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const MANIFESTO = `Benvenuti all’Agriturismo Agape, un luogo autentico dove rallentare e riscoprire il piacere della natura. Immerso nella tranquillità della campagna, offre alloggi accoglienti all’interno della nostra azienda agricola a conduzione familiare. Qui potrete vivere un’esperienza genuina, assaporando prodotti biologici e a chilometro zero, frutto del nostro lavoro e della nostra passione. Da generazioni accogliamo ogni ospite con calore, trasformando ogni soggiorno in un ricordo speciale.`
+const MANIFESTO = `Benvenuti all’Agriturismo Agape, un luogo autentico dove rallentare e riscoprire il piacere della natura. Immerso nella tranquillità della campagna, offre alloggi accoglienti all’interno della nostra azienda agricola a conduzione familiare. Da generazioni accogliamo ogni ospite con calore, trasformando ogni soggiorno in un ricordo speciale.`
 
 export default function Philosophy() {
     const sectionRef = useRef(null)
@@ -10,22 +10,26 @@ export default function Philosophy() {
     const labelRef = useRef(null)
 
     useEffect(() => {
+        const isMobile = window.innerWidth < 768
         const ctx = gsap.context(() => {
+            if (isMobile) {
+                gsap.from(sectionRef.current, {
+                    scrollTrigger: { trigger: sectionRef.current, start: 'top 92%', once: true },
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.out',
+                })
+                return
+            }
             gsap.from(labelRef.current, {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top 80%',
-                },
+                scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', once: true },
                 x: -40,
                 opacity: 0,
                 duration: 1,
                 ease: 'power3.out',
             })
             gsap.from(textRef.current, {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top 70%',
-                },
+                scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', once: true },
                 y: 50,
                 opacity: 0,
                 duration: 1.2,
@@ -41,9 +45,9 @@ export default function Philosophy() {
         <section
             id="filosofia"
             ref={sectionRef}
-            className="w-full bg-oliva text-panna py-28 md:py-40 px-6"
+            className="w-full bg-oliva text-panna py-20 sm:py-28 md:py-40 px-6"
         >
-            <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-12 items-start">
+            <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-6 md:gap-12 items-start">
                 {/* Left column — label */}
                 <div ref={labelRef} className="md:col-span-3 flex flex-col gap-4">
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-panna/50">

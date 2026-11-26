@@ -17,8 +17,9 @@ gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load,resize' })
 
 function NoiseOverlay() {
+  // SVG feTurbulence è molto costoso da renderizzare su mobile → solo desktop
   return (
-    <div className="noise-overlay" aria-hidden="true">
+    <div className="noise-overlay hidden md:block" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
         <filter id="noise">
           <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />

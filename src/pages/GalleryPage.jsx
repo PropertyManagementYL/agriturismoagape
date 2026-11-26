@@ -61,13 +61,31 @@ const ALL_IMAGES = [
 
 const FILTERS = ['Tutti', 'Esterni', 'Interni', 'Natura']
 
-// Column heights for masonry — approximate distribution
-const COLUMNS = 3
-
 function splitIntoColumns(images, cols) {
     const result = Array.from({ length: cols }, () => [])
     images.forEach((img, i) => result[i % cols].push({ img, globalIdx: i }))
     return result
+}
+
+function useColumnCount() {
+    const [cols, setCols] = useState(() => {
+        if (typeof window === 'undefined') return 3
+        const w = window.innerWidth
+        if (w >= 1024) return 3
+        if (w >= 640) return 2
+        return 1
+    })
+    useEffect(() => {
+        const update = () => {
+            const w = window.innerWidth
+            if (w >= 1024) setCols(3)
+            else if (w >= 640) setCols(2)
+            else setCols(1)
+        }
+        window.addEventListener('resize', update)
+        return () => window.removeEventListener('resize', update)
+    }, [])
+    return cols
 }
 
 export default function GalleryPage() {
@@ -104,7 +122,8 @@ export default function GalleryPage() {
         )
     }, [activeFilter])
 
-    const columns = splitIntoColumns(filtered, COLUMNS)
+    const cols = useColumnCount()
+    const columns = splitIntoColumns(filtered, cols)
 
     return (
         <div className="min-h-screen bg-panna pt-24">
@@ -119,7 +138,7 @@ export default function GalleryPage() {
             )}
 
             {/* ── Hero ────────────────────────────────────────────────────────────── */}
-            <div ref={heroRef} className="max-w-5xl mx-auto px-6 md:px-10 pt-16 pb-12 border-b border-salvia">
+            <div ref={heroRef} className="max-w-5xl mx-auto px-5 sm:px-6 md:px-10 pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-salvia">
                 <div className="flex items-center gap-4 mb-5">
                     <div className="w-10 h-px bg-argilla" />
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
@@ -129,8 +148,8 @@ export default function GalleryPage() {
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                     <div>
                         <h1
-                            className="font-display-italic text-corteccia leading-none mb-3"
-                            style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
+                            className="font-display-italic text-corteccia leading-[0.95] mb-3"
+                            style={{ fontSize: 'clamp(2.4rem, 8vw, 5rem)' }}
                         >
                             Galleria
                         </h1>
@@ -172,8 +191,11 @@ export default function GalleryPage() {
             </div>
 
             {/* ── Masonry Grid ────────────────────────────────────────────────────── */}
-            <div ref={gridRef} className="max-w-6xl mx-auto px-6 md:px-10 pb-20">
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+            <div ref={gridRef} className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pb-20">
+                <div
+                    className="grid gap-3"
+                    style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+                >
                     {columns.map((col, ci) => (
                         <div key={ci} className="flex flex-col gap-3">
                             {col.map(({ img, globalIdx }) => (

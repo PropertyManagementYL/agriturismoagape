@@ -11,6 +11,11 @@ import Lightbox from '../components/Lightbox'
 const ICON_MAP = { Wifi, Mountain, Utensils, Thermometer, Bath, Coffee, Wind, Tv }
 const BOOK_URL = 'https://www.booking.com/hotel/it/agriturismo-agape.html' // ← replace with real URL
 
+function formatItalianDate(isoDate) {
+    const d = new Date(isoDate)
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 // ── Bento Image Grid (desktop) ───────────────────────────────────────────────
 function BentoGrid({ images, name, onShowAll }) {
     return (
@@ -115,7 +120,9 @@ export default function ApartmentDetailPage() {
         )
     }
 
-    const { name, type, guests, bathrooms, desc, plus, amenities, images } = apartment
+    const { name, type, guests, bathrooms, desc, plus, amenities, images, availability } = apartment
+    const isClosed = availability?.status === 'closed'
+    const availableFrom = availability?.status === 'available_from' ? availability.date : null
 
     return (
         <div ref={pageRef} className="min-h-screen bg-panna">
@@ -146,8 +153,8 @@ export default function ApartmentDetailPage() {
                     {/* Title block */}
                     <div className="mb-8">
                         <h1
-                            className="font-display-italic text-corteccia leading-none mb-3"
-                            style={{ fontSize: 'clamp(3rem, 6vw, 5.5rem)' }}
+                            className="font-display-italic text-corteccia leading-[0.95] mb-3"
+                            style={{ fontSize: 'clamp(2.4rem, 8vw, 5.5rem)' }}
                         >
                             {name}
                         </h1>
@@ -163,6 +170,16 @@ export default function ApartmentDetailPage() {
                             <span className="font-heading text-xs font-semibold text-corteccia/60">
                                 {bathrooms} {bathrooms === 1 ? 'bagno' : 'bagni'}
                             </span>
+                            {isClosed && (
+                                <span className="font-heading text-xs font-semibold tracking-[0.2em] uppercase bg-corteccia text-white px-3 py-1.5 rounded-full">
+                                    Non disponibile
+                                </span>
+                            )}
+                            {availableFrom && (
+                                <span className="font-heading text-xs font-semibold tracking-[0.2em] uppercase bg-oliva text-white px-3 py-1.5 rounded-full">
+                                    Libero dal {formatItalianDate(availableFrom)}
+                                </span>
+                            )}
                         </div>
                     </div>
 
@@ -203,7 +220,7 @@ export default function ApartmentDetailPage() {
                         <h2 className="font-heading text-[10px] font-semibold tracking-[0.25em] uppercase text-corteccia/40 mb-5">
                             I punti di forza
                         </h2>
-                        <div className="p-7 rounded-2xl" style={{ background: 'linear-gradient(135deg,#DDE4D6 0%,#e8ede2 100%)' }}>
+                        <div className="p-5 sm:p-7 rounded-2xl" style={{ background: 'linear-gradient(135deg,#DDE4D6 0%,#e8ede2 100%)' }}>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {plus.map((item) => (
                                     <div key={item} className="flex items-center gap-3">
@@ -225,13 +242,26 @@ export default function ApartmentDetailPage() {
                 <div className="max-w-4xl mx-auto flex items-center justify-between gap-4 px-5 md:px-8 py-4">
                     {/* Left: name + sub */}
                     <div className="min-w-0">
-                        <p className="font-heading font-bold text-corteccia text-base leading-tight truncate">{name}</p>
+                        <p className="font-heading font-bold text-corteccia text-sm sm:text-base leading-tight truncate">{name}</p>
                         <p className="hidden sm:block font-heading text-xs text-corteccia/50 tracking-wide mt-0.5">
-                            Verifica disponibilita per le tue date
+                            {isClosed
+                                ? 'Appartamento non prenotabile'
+                                : availableFrom
+                                    ? `Disponibile dal ${formatItalianDate(availableFrom)}`
+                                    : 'Verifica disponibilita per le tue date'}
                         </p>
                     </div>
                     {/* Right: primary CTA */}
-                    <BookingCTA label="Prenota Ora" className="text-sm px-7 py-3.5 flex-shrink-0" />
+                    {isClosed ? (
+                        <span className="flex-shrink-0 bg-corteccia/10 text-corteccia/60 font-heading font-semibold text-sm px-5 sm:px-7 py-3 sm:py-3.5 rounded-full cursor-not-allowed">
+                            In allestimento
+                        </span>
+                    ) : (
+                        <BookingCTA
+                            label={availableFrom ? `Prenota dal ${formatItalianDate(availableFrom)}` : 'Prenota Ora'}
+                            className="text-xs sm:text-sm px-5 sm:px-7 py-3 sm:py-3.5 flex-shrink-0"
+                        />
+                    )}
                 </div>
             </div>
         </div>

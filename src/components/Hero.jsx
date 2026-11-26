@@ -2,7 +2,8 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2070&q=85'
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80'
+const HERO_IMAGE_MOBILE = 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=75'
 
 export default function Hero() {
     const sectionRef = useRef(null)
@@ -14,6 +15,8 @@ export default function Hero() {
     const scrollIndRef = useRef(null)
 
     useEffect(() => {
+        const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+
         const ctx = gsap.context(() => {
 
             // ── Entrance: stagger text in on load ─────────────────────────────────
@@ -23,6 +26,9 @@ export default function Hero() {
                 .from(titleRef.current, { y: 70, opacity: 0, duration: 1.3, ease: 'power3.out' }, '-=0.75')
                 .from(ctaRef.current, { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
                 .from(scrollIndRef.current, { opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3')
+
+            // Pin scroll disabilitato su mobile (causa jank)
+            if (isMobile) return
 
             // ── Scroll: pinned "Hold and Reveal" timeline ──────────────────────────
             // The page stays locked on the Hero while this plays out.
@@ -60,18 +66,23 @@ export default function Hero() {
     return (
         <section
             ref={sectionRef}
-            className="relative w-full overflow-hidden"
-            style={{ height: '100dvh', minHeight: '600px' }}
+            className="relative w-full overflow-hidden h-[100svh] md:h-[100dvh]"
+            style={{ minHeight: '560px' }}
         >
             {/* Background image — targeted by zoom animation */}
             <div className="absolute inset-0">
-                <img
-                    ref={imgRef}
-                    src={HERO_IMAGE}
-                    alt="Paesaggio collinare e boschi dell'Agriturismo Agape"
-                    className="w-full h-full object-cover"
-                    style={{ transformOrigin: 'center center', willChange: 'transform' }}
-                />
+                <picture>
+                    <source media="(max-width: 767px)" srcSet={HERO_IMAGE_MOBILE} />
+                    <img
+                        ref={imgRef}
+                        src={HERO_IMAGE}
+                        alt="Paesaggio collinare e boschi dell'Agriturismo Agape"
+                        className="w-full h-full object-cover"
+                        decoding="async"
+                        fetchPriority="high"
+                        style={{ transformOrigin: 'center center' }}
+                    />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-corteccia/85 via-corteccia/30 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-b from-corteccia/40 to-transparent" style={{ height: '30%' }} />
             </div>
@@ -84,14 +95,14 @@ export default function Hero() {
                 <div className="max-w-4xl mx-auto flex flex-col items-center">
                     <p
                         ref={subtitleRef}
-                        className="font-heading font-bold text-white/90 text-lg md:text-xl tracking-widest uppercase mb-3"
+                        className="font-heading font-bold text-white/90 text-sm sm:text-base md:text-xl tracking-widest uppercase mb-3 px-2"
                     >
                         Il tuo rifugio tra boschi e colline.
                     </p>
                     <h1
                         ref={titleRef}
-                        className="font-display-italic text-white leading-none mb-8"
-                        style={{ fontSize: 'clamp(3.5rem, 10vw, 8rem)', letterSpacing: '-0.01em' }}
+                        className="font-display-italic text-white leading-[0.95] mb-6 sm:mb-8"
+                        style={{ fontSize: 'clamp(2.6rem, 11vw, 8rem)', letterSpacing: '-0.01em' }}
                     >
                         Agriturismo Agape.
                     </h1>

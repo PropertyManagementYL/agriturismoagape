@@ -83,13 +83,12 @@ function EditorialBlock({ block }) {
     return (
         <article
             ref={ref}
-            className={`grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch min-h-[520px] overflow-hidden rounded-3xl shadow-sm`}
+            className={`grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch lg:min-h-[520px] overflow-hidden rounded-3xl shadow-sm`}
         >
             {/* Image column — conditionally ordered */}
             <div
                 ref={imgRef}
-                className={`relative overflow-hidden ${block.flip ? 'lg:order-2' : 'lg:order-1'}`}
-                style={{ minHeight: '380px' }}
+                className={`relative overflow-hidden h-64 sm:h-80 lg:h-auto lg:min-h-[380px] ${block.flip ? 'lg:order-2' : 'lg:order-1'}`}
             >
                 <img
                     src={block.img}
@@ -159,7 +158,7 @@ export default function TerritorioPage() {
         <div className="min-h-screen bg-panna pt-24">
 
             {/* ── Hero ─────────────────────────────────────────────────────────── */}
-            <div ref={heroRef} className="max-w-5xl mx-auto px-6 md:px-10 pt-16 pb-12 border-b border-salvia">
+            <div ref={heroRef} className="max-w-5xl mx-auto px-5 sm:px-6 md:px-10 pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-salvia">
                 <div className="flex items-center gap-4 mb-5">
                     <div className="w-10 h-px bg-argilla" />
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
@@ -169,8 +168,8 @@ export default function TerritorioPage() {
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                     <div>
                         <h1
-                            className="font-display-italic text-corteccia leading-none mb-3"
-                            style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
+                            className="font-display-italic text-corteccia leading-[0.95] mb-3"
+                            style={{ fontSize: 'clamp(2.4rem, 8vw, 5rem)' }}
                         >
                             ESPERIENZE
                         </h1>

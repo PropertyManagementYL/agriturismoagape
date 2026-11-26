@@ -11,6 +11,8 @@ import platanoImg from '../assets/webp4/Il Platano dei 100 Bersaglieri.webp';
 import lidoBrancolinoImg from '../assets/webp4/Lido Bagni Brancolino.webp';
 import santuarioImg from '../assets/webp4/Santuario della Madonna della Corona.webp';
 import spiaggiaGiamaicaImg from '../assets/webp4/Spiaggia Giamaica.webp';
+// TODO: sostituire con foto reale Baia delle Sirene
+import baiaSireneImg from '../assets/sito/dintorni/09-garda.jpg';
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -124,6 +126,13 @@ const BEACHES = [
         note: 'Lastroni di roccia bianca sott\'acqua, colore azzurro caraibico.',
         image: spiaggiaGiamaicaImg,
     },
+    {
+        name: 'Baia delle Sirene',
+        location: 'Punta San Vigilio — Garda',
+        note: 'Piccola baia dalle acque cristalline accanto a Punta San Vigilio. Spiaggia di ciottoli incorniciata da ulivi, ideale per famiglie.',
+        image: baiaSireneImg,
+        featured: true,
+    },
 ]
 
 const FOOD = [
@@ -233,12 +242,12 @@ function TrailRow({ trail: t, index }) {
                 className="w-full h-px transition-colors duration-500 mb-6"
                 style={{ background: hovered ? '#7A9E7C' : 'rgba(26,43,28,0.12)' }}
             />
-            <div className="grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto] items-start gap-6 md:gap-10 pb-6">
+            <div className="grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto] items-start gap-4 md:gap-10 pb-6">
                 {/* Number */}
                 <div
-                    className="font-display-italic leading-none select-none transition-colors duration-500 w-14 md:w-20 pt-1"
+                    className="font-display-italic leading-none select-none transition-colors duration-500 w-12 md:w-20 pt-1"
                     style={{
-                        fontSize: 'clamp(2.8rem, 5vw, 4.5rem)',
+                        fontSize: 'clamp(2rem, 5vw, 4.5rem)',
                         color: hovered ? 'rgba(45,90,61,0.65)' : 'rgba(26,43,28,0.18)',
                     }}
                 >
@@ -246,7 +255,7 @@ function TrailRow({ trail: t, index }) {
                 </div>
 
                 {/* Content */}
-                <div>
+                <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span
                             className="font-heading text-[9px] font-semibold tracking-[0.25em] uppercase px-2.5 py-1 rounded-full transition-colors duration-300"
@@ -267,7 +276,19 @@ function TrailRow({ trail: t, index }) {
                     >
                         {t.name}
                     </h3>
-                    <p className="font-sans text-corteccia/55 text-sm leading-relaxed max-w-lg">{t.note}</p>
+                    <p className="font-sans text-corteccia/55 text-sm leading-relaxed max-w-lg mb-3">{t.note}</p>
+                    {/* Stats — inline on mobile */}
+                    <div className="md:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                        <span className="flex items-center gap-1.5 font-heading text-xs font-semibold text-corteccia/55">
+                            <Mountain className="w-3.5 h-3.5" />{t.elev}
+                        </span>
+                        <span className="flex items-center gap-1.5 font-heading text-xs text-corteccia/45">
+                            <Bike className="w-3.5 h-3.5" />{t.dist}
+                        </span>
+                        <span className="flex items-center gap-1.5 font-heading text-xs text-corteccia/45">
+                            <Clock className="w-3.5 h-3.5" />{t.time}
+                        </span>
+                    </div>
                 </div>
 
                 {/* Stats — right column on desktop */}
@@ -304,7 +325,7 @@ export default function LocalGuidePage() {
         <div className="min-h-screen bg-panna pt-24">
 
             {/* ── Hero ── */}
-            <div ref={heroRef} className="max-w-5xl mx-auto px-6 md:px-10 pt-16 pb-12 border-b border-salvia">
+            <div ref={heroRef} className="max-w-5xl mx-auto px-5 sm:px-6 md:px-10 pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-salvia">
                 <div className="flex items-center gap-4 mb-5">
                     <div className="w-10 h-px bg-argilla" />
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
@@ -314,8 +335,8 @@ export default function LocalGuidePage() {
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                     <div>
                         <h1
-                            className="font-display-italic text-corteccia leading-none mb-3"
-                            style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
+                            className="font-display-italic text-corteccia leading-[0.95] mb-3"
+                            style={{ fontSize: 'clamp(2.4rem, 8vw, 5rem)' }}
                         >
                             Caprino Veronese
                         </h1>
@@ -344,7 +365,7 @@ export default function LocalGuidePage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {TRANSPORT.map((t, i) => (
                             <FadeIn key={t.title} delay={i * 0.1}>
-                                <div className="h-full bg-white border border-salvia hover:border-argilla/30 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all duration-400 group">
+                                <div className="h-full bg-white border border-salvia hover:border-argilla/30 rounded-2xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-all duration-400 group">
                                     <div className="w-10 h-10 rounded-xl bg-argilla/10 flex items-center justify-center mb-5 group-hover:bg-argilla/15 transition-colors duration-300">
                                         <t.icon className="w-5 h-5 text-argilla" strokeWidth={1.5} />
                                     </div>
@@ -381,17 +402,22 @@ export default function LocalGuidePage() {
                             {DISTANCES.map((d, i) => (
                                 <div
                                     key={i}
-                                    className={`group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_auto] items-center gap-4 md:gap-8 px-7 py-5 hover:bg-panna/60 transition-colors duration-300 ${i < DISTANCES.length - 1 ? 'border-b border-salvia/70' : ''}`}
+                                    className={`group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_auto] items-center gap-3 md:gap-8 px-4 sm:px-7 py-4 sm:py-5 hover:bg-panna/60 transition-colors duration-300 ${i < DISTANCES.length - 1 ? 'border-b border-salvia/70' : ''}`}
                                 >
-                                    <div>
-                                        <p className="font-heading font-semibold text-corteccia">{d.place}</p>
-                                        <p className="font-sans text-corteccia/45 text-sm mt-0.5">{d.note}</p>
+                                    <div className="min-w-0">
+                                        <p className="font-heading font-semibold text-corteccia text-sm sm:text-base">{d.place}</p>
+                                        <p className="font-sans text-corteccia/45 text-xs sm:text-sm mt-0.5">{d.note}</p>
+                                        {/* Tempo inline su mobile */}
+                                        <p className="md:hidden flex items-center gap-1.5 text-corteccia/45 mt-1.5">
+                                            <Clock className="w-3 h-3" />
+                                            <span className="font-heading text-[11px] font-semibold tracking-wide">{d.time}</span>
+                                        </p>
                                     </div>
                                     <div className="hidden md:flex items-center gap-1.5 text-corteccia/40">
                                         <Clock className="w-3.5 h-3.5" />
                                         <span className="font-heading text-xs font-semibold tracking-wide whitespace-nowrap">{d.time}</span>
                                     </div>
-                                    <span className="font-display-italic text-oliva text-2xl leading-none whitespace-nowrap">{d.dist}</span>
+                                    <span className="font-display-italic text-oliva text-xl sm:text-2xl leading-none whitespace-nowrap">{d.dist}</span>
                                 </div>
                             ))}
                         </div>
@@ -420,19 +446,19 @@ export default function LocalGuidePage() {
                                 loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-r from-corteccia/70 via-corteccia/30 to-transparent" />
-                            <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
-                                <span className="font-heading text-[9px] font-semibold tracking-[0.35em] uppercase text-panna/60 mb-3">
+                            <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-12">
+                                <span className="font-heading text-[9px] font-semibold tracking-[0.35em] uppercase text-panna/60 mb-2 sm:mb-3">
                                     Il Giardino d'Europa
                                 </span>
                                 <p
                                     className="font-display-italic text-panna leading-tight max-w-md"
-                                    style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.8rem)' }}
+                                    style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2.8rem)' }}
                                 >
                                     Traversate, single-track e sentieri tra i boschi del Baldo.
                                 </p>
                             </div>
                             {/* Stat pills top-right */}
-                            <div className="absolute top-6 right-6 flex flex-col gap-2 items-end">
+                            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex flex-col gap-2 items-end">
                                 <span className="bg-panna/90 backdrop-blur font-heading text-[10px] font-semibold tracking-widest uppercase text-corteccia px-3 py-1.5 rounded-full">
                                     4 Percorsi
                                 </span>
@@ -467,9 +493,9 @@ export default function LocalGuidePage() {
                     {/* Beach cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
                         {BEACHES.map((b, i) => (
-                            <FadeIn key={b.name} delay={i * 0.1}>
+                            <FadeIn key={b.name} delay={i * 0.1} className={b.featured ? 'md:col-span-3' : ''}>
                                 <div className="group rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-shadow duration-400">
-                                    <div className="relative h-44 overflow-hidden">
+                                    <div className={`relative overflow-hidden ${b.featured ? 'h-72 md:h-96' : 'h-44'}`}>
                                         <img
                                             src={b.image}
                                             alt={b.name}
@@ -480,9 +506,9 @@ export default function LocalGuidePage() {
                                             <span className="font-heading text-[9px] font-semibold tracking-widest uppercase bg-white/90 backdrop-blur text-corteccia px-2.5 py-1 rounded-full">{b.location}</span>
                                         </div>
                                     </div>
-                                    <div className="p-5">
-                                        <h3 className="font-heading font-bold text-corteccia text-base mb-1.5">{b.name}</h3>
-                                        <p className="font-sans text-corteccia/60 text-sm leading-snug">{b.note}</p>
+                                    <div className={b.featured ? 'p-7 md:p-9' : 'p-5'}>
+                                        <h3 className={`font-heading font-bold text-corteccia mb-1.5 ${b.featured ? 'text-2xl md:text-3xl' : 'text-base'}`}>{b.name}</h3>
+                                        <p className={`font-sans text-corteccia/60 leading-snug ${b.featured ? 'text-base md:text-lg max-w-2xl' : 'text-sm'}`}>{b.note}</p>
                                     </div>
                                 </div>
                             </FadeIn>
@@ -499,7 +525,7 @@ export default function LocalGuidePage() {
                                 loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-r from-corteccia/75 via-corteccia/40 to-transparent" />
-                            <div className="absolute inset-0 flex items-center px-8 md:px-12">
+                            <div className="absolute inset-0 flex items-center px-5 sm:px-8 md:px-12">
                                 <div className="max-w-lg">
                                     <p className="font-heading text-[9px] font-semibold tracking-[0.3em] uppercase text-argilla mb-3">
                                         Da non perdere
@@ -602,7 +628,7 @@ export default function LocalGuidePage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         {/* Guide */}
                         <FadeIn>
-                            <div className="bg-white border border-salvia rounded-2xl p-8 shadow-sm">
+                            <div className="bg-white border border-salvia rounded-2xl p-5 sm:p-8 shadow-sm">
                                 <div className="flex items-center gap-3 mb-7">
                                     <Landmark className="w-5 h-5 text-oliva" />
                                     <h3 className="font-heading font-bold text-corteccia text-lg">Guide locali consigliate</h3>
@@ -623,7 +649,7 @@ export default function LocalGuidePage() {
 
                         {/* Fiera */}
                         <FadeIn delay={0.15}>
-                            <div className="relative overflow-hidden rounded-2xl bg-oliva p-8 text-white h-full min-h-[280px] flex flex-col justify-between shadow-lg">
+                            <div className="relative overflow-hidden rounded-2xl bg-oliva p-5 sm:p-8 text-white h-full min-h-[260px] flex flex-col justify-between shadow-lg">
                                 <div className="absolute inset-0 opacity-[0.25]">
                                     <img
                                         src={fieraMontebaldinaImg}

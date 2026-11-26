@@ -4,20 +4,26 @@ import { gsap } from 'gsap'
 import { ArrowRight, Users, Bath } from 'lucide-react'
 import { APARTMENTS } from '../data/apartments'
 
+function formatItalianDate(isoDate) {
+    const d = new Date(isoDate)
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 // ── Single card ───────────────────────────────────────────────────────────────
 function ApartmentCard({ apt, index }) {
     const cardRef = useRef(null)
 
     useEffect(() => {
+        const isMobile = window.innerWidth < 768
         gsap.fromTo(
             cardRef.current,
-            { opacity: 0, y: 40 },
+            { opacity: 0, y: isMobile ? 0 : 40 },
             {
                 opacity: 1,
                 y: 0,
-                duration: 0.7,
-                ease: 'power3.out',
-                delay: index * 0.12,
+                duration: isMobile ? 0.4 : 0.7,
+                ease: 'power2.out',
+                delay: isMobile ? 0 : index * 0.12,
                 clearProps: 'all',
             }
         )
@@ -31,14 +37,14 @@ function ApartmentCard({ apt, index }) {
             {/* Image */}
             <Link
                 to={`/appartamenti/${apt.id}`}
-                className="relative overflow-hidden block flex-shrink-0 lg:w-[45%]"
-                style={{ minHeight: '360px' }}
+                className="relative overflow-hidden block flex-shrink-0 lg:w-[45%] h-64 sm:h-80 lg:h-auto lg:min-h-[360px]"
             >
                 <img
                     src={apt.images[0].url}
                     alt={apt.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     style={{ position: 'absolute', inset: 0 }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-corteccia/40 via-transparent to-transparent" />
@@ -47,6 +53,18 @@ function ApartmentCard({ apt, index }) {
                 <span className="absolute top-5 left-5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-white/90 backdrop-blur-sm text-corteccia px-3 py-1.5 rounded-full">
                     {apt.type}
                 </span>
+
+                {/* Availability badge */}
+                {apt.availability?.status === 'closed' && (
+                    <span className="absolute top-5 right-5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-corteccia/90 backdrop-blur text-white px-3 py-1.5 rounded-full">
+                        Non disponibile
+                    </span>
+                )}
+                {apt.availability?.status === 'available_from' && (
+                    <span className="absolute top-5 right-5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-oliva/90 backdrop-blur text-white px-3 py-1.5 rounded-full">
+                        Libero dal {formatItalianDate(apt.availability.date)}
+                    </span>
+                )}
 
                 {/* Hover pill */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -57,7 +75,7 @@ function ApartmentCard({ apt, index }) {
             </Link>
 
             {/* Content */}
-            <div className="flex flex-col flex-1 p-8 lg:p-12 gap-6 justify-center">
+            <div className="flex flex-col flex-1 p-6 sm:p-8 lg:p-12 gap-5 sm:gap-6 justify-center">
                 {/* Title + meta */}
                 <div>
                     <h2
@@ -96,7 +114,7 @@ function ApartmentCard({ apt, index }) {
                 </div>
 
                 {/* CTAs */}
-                <div className="flex items-center gap-4 flex-wrap pt-2 border-t border-salvia">
+                <div className="flex items-center gap-4 flex-wrap pt-4 border-t border-salvia">
                     <Link
                         to={`/appartamenti/${apt.id}`}
                         className="inline-flex items-center gap-1.5 font-heading text-sm font-semibold tracking-wide text-oliva hover:text-argilla transition-colors duration-200"
@@ -104,15 +122,23 @@ function ApartmentCard({ apt, index }) {
                         Scopri di più
                         <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
                     </Link>
-                    <a
-                        href="https://www.booking.com/hotel/it/agriturismo-agape.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="magnetic-btn inline-flex items-center gap-1.5 bg-argilla text-white font-heading text-sm font-semibold px-6 py-3 rounded-full shadow hover:bg-[#24472f] transition-colors duration-300"
-                    >
-                        Prenota ora
-                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
-                    </a>
+                    {apt.availability?.status === 'closed' ? (
+                        <span className="inline-flex items-center gap-1.5 bg-corteccia/10 text-corteccia/60 font-heading text-sm font-semibold px-6 py-3 rounded-full cursor-not-allowed">
+                            In allestimento
+                        </span>
+                    ) : (
+                        <a
+                            href="https://www.booking.com/hotel/it/agriturismo-agape.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="magnetic-btn inline-flex items-center gap-1.5 bg-argilla text-white font-heading text-sm font-semibold px-6 py-3 rounded-full shadow hover:bg-[#24472f] transition-colors duration-300"
+                        >
+                            {apt.availability?.status === 'available_from'
+                                ? `Prenota dal ${formatItalianDate(apt.availability.date)}`
+                                : 'Prenota ora'}
+                            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+                        </a>
+                    )}
                 </div>
             </div>
         </article>
@@ -154,7 +180,7 @@ export default function ApartmentsPage() {
         <div className="min-h-screen bg-panna pt-24">
 
             {/* ── Hero ─────────────────────────────────────────────────────── */}
-            <div ref={heroRef} className="max-w-5xl mx-auto px-6 md:px-10 pt-16 pb-12 border-b border-salvia">
+            <div ref={heroRef} className="max-w-5xl mx-auto px-5 sm:px-6 md:px-10 pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-salvia">
                 <div className="flex items-center gap-4 mb-5">
                     <div className="w-10 h-px bg-argilla" />
                     <span className="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-corteccia/50">
@@ -164,13 +190,13 @@ export default function ApartmentsPage() {
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                     <div>
                         <h1
-                            className="font-display-italic text-corteccia leading-none mb-3"
-                            style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
+                            className="font-display-italic text-corteccia leading-[0.95] mb-3"
+                            style={{ fontSize: 'clamp(2.4rem, 8vw, 5rem)' }}
                         >
                             Gli Appartamenti
                         </h1>
                         <p className="font-sans text-corteccia/60 text-lg max-w-md leading-relaxed">
-                            Due spazi unici nel cuore della natura veronese, pensati per rigenerarti davvero.
+                            Spazi unici nel cuore della natura veronese, pensati per rigenerarti davvero.
                         </p>
                     </div>
                     <div className="flex-shrink-0 text-right">
@@ -178,7 +204,7 @@ export default function ApartmentsPage() {
                             className="font-display-italic text-oliva"
                             style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', lineHeight: 1 }}
                         >
-                            2
+                            {APARTMENTS.length}
                         </p>
                         <p className="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-corteccia/40 mt-1">
                             Appartamenti
@@ -188,7 +214,7 @@ export default function ApartmentsPage() {
             </div>
 
             {/* ── List ─────────────────────────────────────────────────────── */}
-            <div ref={listRef} className="max-w-5xl mx-auto px-6 md:px-10 py-14 flex flex-col gap-10">
+            <div ref={listRef} className="max-w-5xl mx-auto px-5 sm:px-6 md:px-10 py-10 sm:py-14 flex flex-col gap-8 sm:gap-10">
                 {APARTMENTS.map((apt, i) => (
                     <ApartmentCard key={apt.id} apt={apt} index={i} />
                 ))}

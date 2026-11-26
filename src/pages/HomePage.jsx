@@ -4,24 +4,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Hero from '../components/Hero'
 import Philosophy from '../components/Philosophy'
 import Values from '../components/Values'
+import Agricoltura from '../components/Agricoltura'
 import Apartments from '../components/Apartments'
 import Experiences from '../components/Experiences'
 
 export default function HomePage() {
     useEffect(() => {
-        const timers = [
-            setTimeout(() => ScrollTrigger.refresh(), 200),
-            setTimeout(() => ScrollTrigger.refresh(), 800),
-        ]
-        const onLoad = () => ScrollTrigger.refresh()
-        if (document.readyState === 'complete') {
-            ScrollTrigger.refresh()
-        } else {
-            window.addEventListener('load', onLoad)
-        }
+        // Un solo refresh dopo il primo paint, evita refresh multipli che causano jank
+        const timer = setTimeout(() => ScrollTrigger.refresh(), 400)
         return () => {
-            timers.forEach(clearTimeout)
-            window.removeEventListener('load', onLoad)
+            clearTimeout(timer)
             ScrollTrigger.getAll().forEach((st) => st.kill())
         }
     }, [])
@@ -31,6 +23,7 @@ export default function HomePage() {
             <Hero />
             <Philosophy />
             <Values />
+            <Agricoltura />
             <Apartments />
             <Experiences />
         </main>

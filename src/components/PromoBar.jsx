@@ -56,17 +56,17 @@ export default function PromoBar() {
                     </span>
                     <button
                         onClick={handleCopy}
-                        className="group flex flex-shrink-0 items-center justify-center gap-1 sm:gap-1.5 bg-panna/10 hover:bg-panna/20 transition-all px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-[4px] border border-panna/10 shadow-sm"
+                        className="group flex flex-shrink-0 items-center justify-center gap-1.5 bg-panna/10 hover:bg-panna/20 active:bg-panna/30 transition-all px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-md border border-panna/15 shadow-sm min-h-[28px]"
                         title="Copia codice"
                         aria-label="Copia codice SCONTO20"
                     >
-                        <span className="font-heading font-bold tracking-widest text-[9px] sm:text-xs uppercase text-argilla group-hover:text-white transition-colors">
+                        <span className="font-heading font-bold tracking-widest text-[10px] sm:text-xs uppercase text-argilla group-hover:text-white transition-colors">
                             SCONTO20
                         </span>
                         {copied ? (
-                            <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-400" />
+                            <Check className="w-3.5 h-3.5 text-green-400" />
                         ) : (
-                            <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/60 group-hover:text-white transition-colors" />
+                            <Copy className="w-3.5 h-3.5 text-white/60 group-hover:text-white transition-colors" />
                         )}
                         {copied && <span className="hidden lg:inline text-[10px] font-sans ml-1 text-green-400">Copiato</span>}
                     </button>
@@ -84,9 +84,9 @@ export default function PromoBar() {
                     href="https://www.booking.com/hotel/it/agriturismo-agape.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-shrink-0 flex items-center justify-center gap-1.5 text-[9px] sm:text-[10px] font-heading font-bold tracking-widest uppercase bg-argilla text-white px-3 sm:px-4 py-1 sm:py-1.5 rounded-full hover:bg-[#24472f] transition-all"
+                    className="flex-shrink-0 flex items-center justify-center gap-1.5 text-[10px] sm:text-[10px] font-heading font-bold tracking-widest uppercase bg-argilla text-white px-3 sm:px-4 py-1.5 sm:py-1.5 rounded-full hover:bg-[#24472f] transition-all min-h-[28px]"
                 >
-                    Prenota ora
+                    Prenota
                 </a>
             </div>
         </div>

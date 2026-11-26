@@ -5,6 +5,11 @@ import { AMENITY_ICONS } from '../data/apartments'
 
 const ICON_MAP = { Wifi, Mountain, Utensils, Thermometer, Bath, Coffee, Wind, Tv }
 
+function formatItalianDate(isoDate) {
+    const d = new Date(isoDate)
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 // ── Bento Image Grid (desktop) ───────────────────────────────────────────────
 function BentoGrid({ images, name }) {
     const [featured, setFeatured] = useState(0)
@@ -136,7 +141,9 @@ export default function ApartmentDetail({ apartment, onClose }) {
         return () => window.removeEventListener('keydown', handler)
     }, [onClose])
 
-    const { name, type, pax, guests, bathrooms, desc, plus, amenities, images } = apartment
+    const { name, type, pax, guests, bathrooms, desc, plus, amenities, images, availability } = apartment
+    const isClosed = availability?.status === 'closed'
+    const availableFrom = availability?.status === 'available_from' ? availability.date : null
 
     return (
         <div
@@ -177,6 +184,16 @@ export default function ApartmentDetail({ apartment, onClose }) {
                     <p className="font-heading text-sm text-corteccia/50 tracking-widest uppercase mt-2">
                         {type} · {guests} Ospiti · {bathrooms} {bathrooms === 1 ? 'Bagno' : 'Bagni'}
                     </p>
+                    {isClosed && (
+                        <span className="inline-block mt-3 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-corteccia text-white px-3 py-1.5 rounded-full">
+                            Non disponibile
+                        </span>
+                    )}
+                    {availableFrom && (
+                        <span className="inline-block mt-3 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase bg-oliva text-white px-3 py-1.5 rounded-full">
+                            Libero dal {formatItalianDate(availableFrom)}
+                        </span>
+                    )}
                 </div>
 
                 {/* Image Grid */}
@@ -203,7 +220,7 @@ export default function ApartmentDetail({ apartment, onClose }) {
                             >
                                 {name}
                             </h1>
-                            <div className="flex items-center gap-4 mt-3">
+                            <div className="flex items-center gap-4 mt-3 flex-wrap">
                                 <span className="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-corteccia/50 bg-salvia px-3 py-1.5 rounded-full">
                                     {type}
                                 </span>
@@ -214,6 +231,16 @@ export default function ApartmentDetail({ apartment, onClose }) {
                                 <span className="font-heading text-xs font-semibold text-corteccia/60">
                                     {bathrooms} {bathrooms === 1 ? 'Bagno' : 'Bagni'}
                                 </span>
+                                {isClosed && (
+                                    <span className="font-heading text-xs font-semibold tracking-[0.2em] uppercase bg-corteccia text-white px-3 py-1.5 rounded-full">
+                                        Non disponibile
+                                    </span>
+                                )}
+                                {availableFrom && (
+                                    <span className="font-heading text-xs font-semibold tracking-[0.2em] uppercase bg-oliva text-white px-3 py-1.5 rounded-full">
+                                        Libero dal {formatItalianDate(availableFrom)}
+                                    </span>
+                                )}
                             </div>
                         </div>
 
@@ -310,15 +337,25 @@ export default function ApartmentDetail({ apartment, onClose }) {
                                     </div>
 
                                     {/* CTA */}
-                                    <a
-                                        href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
-                                        className="magnetic-btn block w-full text-center bg-oliva text-panna font-heading font-semibold text-sm py-4 rounded-xl shadow-lg hover:bg-[#24472f] transition-colors duration-300 mb-4"
-                                    >
-                                        Verifica Disponibilità
-                                    </a>
+                                    {isClosed ? (
+                                        <div className="block w-full text-center bg-corteccia/10 text-corteccia/60 font-heading font-semibold text-sm py-4 rounded-xl mb-4 cursor-not-allowed">
+                                            Appartamento in allestimento
+                                        </div>
+                                    ) : (
+                                        <a
+                                            href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
+                                            className="magnetic-btn block w-full text-center bg-oliva text-panna font-heading font-semibold text-sm py-4 rounded-xl shadow-lg hover:bg-[#24472f] transition-colors duration-300 mb-4"
+                                        >
+                                            Verifica Disponibilità
+                                        </a>
+                                    )}
 
                                     <p className="font-sans text-[11px] text-corteccia/40 text-center leading-relaxed">
-                                        Nessun addebito in questa fase. Verrai reindirizzato al nostro booking sicuro.
+                                        {isClosed
+                                            ? 'Questo appartamento non è attualmente prenotabile. Torna a trovarci presto.'
+                                            : availableFrom
+                                                ? `Disponibile dal ${formatItalianDate(availableFrom)}. Scrivici per prenotare le prime date.`
+                                                : 'Nessun addebito in questa fase. Verrai reindirizzato al nostro booking sicuro.'}
                                     </p>
                                 </div>
                             </div>
@@ -336,15 +373,25 @@ export default function ApartmentDetail({ apartment, onClose }) {
             {/* ── Mobile: Sticky bottom CTA bar ────────────────────────────────── */}
             <div className="md:hidden fixed bottom-0 left-0 right-0 z-20 bg-white border-t border-salvia/60 px-5 py-4 flex items-center justify-between gap-4 shadow-[0_-4px_24px_rgba(0,0,0,0.08)]">
                 <div>
-                    <p className="font-heading text-[10px] font-bold tracking-widest uppercase text-corteccia/40">A partire da</p>
-                    <p className="font-heading font-bold text-xl text-corteccia">Richiedi prezzo</p>
+                    <p className="font-heading text-[10px] font-bold tracking-widest uppercase text-corteccia/40">
+                        {isClosed ? 'Stato' : availableFrom ? 'Apertura' : 'A partire da'}
+                    </p>
+                    <p className="font-heading font-bold text-xl text-corteccia">
+                        {isClosed ? 'Chiuso' : availableFrom ? formatItalianDate(availableFrom) : 'Richiedi prezzo'}
+                    </p>
                 </div>
-                <a
-                    href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
-                    className="magnetic-btn flex-shrink-0 bg-oliva text-panna font-heading font-semibold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-[#24472f] transition-colors duration-300"
-                >
-                    Verifica Disponibilità
-                </a>
+                {isClosed ? (
+                    <span className="flex-shrink-0 bg-corteccia/10 text-corteccia/60 font-heading font-semibold text-sm px-6 py-3 rounded-full cursor-not-allowed">
+                        In allestimento
+                    </span>
+                ) : (
+                    <a
+                        href={`mailto:info@yurisperi.it?subject=Richiesta%20disponibilità%20${encodeURIComponent(name)}`}
+                        className="magnetic-btn flex-shrink-0 bg-oliva text-panna font-heading font-semibold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-[#24472f] transition-colors duration-300"
+                    >
+                        Verifica Disponibilità
+                    </a>
+                )}
             </div>
         </div>
     )

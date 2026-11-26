@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Instagram, Phone, Mail, MapPin } from 'lucide-react'
+import logoGirasole from '../assets/logo-girasole.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -116,20 +117,20 @@ export default function Footer() {
             className="w-full bg-corteccia text-panna"
         >
             {/* ── CTA Grande — tutte le pagine ─────────────────────────────── */}
-            <div className="max-w-6xl mx-auto px-6 pt-28 pb-20 text-center border-b border-panna/10">
+            <div className="max-w-6xl mx-auto px-6 pt-20 sm:pt-28 pb-16 sm:pb-20 text-center border-b border-panna/10">
                 <div ref={headlineRef}>
-                    <span className="font-heading text-xs font-semibold tracking-[0.3em] uppercase text-panna/40 block mb-6">
+                    <span className="font-heading text-[10px] sm:text-xs font-semibold tracking-[0.3em] uppercase text-panna/40 block mb-5 sm:mb-6">
                         {cta.eyebrow}
                     </span>
                     <h2
-                        className="font-heading font-bold text-panna leading-none tracking-tight mb-3"
-                        style={{ fontSize: 'clamp(2.5rem, 8vw, 7rem)' }}
+                        className="font-heading font-bold text-panna leading-[0.95] tracking-tight mb-2 sm:mb-3"
+                        style={{ fontSize: 'clamp(2rem, 9vw, 7rem)' }}
                     >
                         {cta.line1}
                     </h2>
                     <h2
-                        className="font-display-italic text-argilla leading-none mb-10"
-                        style={{ fontSize: 'clamp(2.5rem, 8vw, 7rem)' }}
+                        className="font-display-italic text-argilla leading-[0.95] mb-8 sm:mb-10"
+                        style={{ fontSize: 'clamp(2rem, 9vw, 7rem)' }}
                     >
                         {cta.line2}
                     </h2>
@@ -138,14 +139,14 @@ export default function Footer() {
                             href={cta.href}
                             target={cta.href.startsWith('http') ? '_blank' : undefined}
                             rel={cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                            className="magnetic-btn inline-block bg-argilla text-white font-heading font-semibold text-base md:text-lg px-10 py-5 rounded-full shadow-2xl hover:bg-[#24472f] transition-colors duration-300"
+                            className="magnetic-btn inline-block bg-argilla text-white font-heading font-semibold text-base md:text-lg px-8 sm:px-10 py-4 sm:py-5 rounded-full shadow-2xl hover:bg-[#24472f] transition-colors duration-300"
                         >
                             {cta.label}
                         </a>
                     ) : (
                         <Link
                             to={cta.href}
-                            className="magnetic-btn inline-block bg-argilla text-white font-heading font-semibold text-base md:text-lg px-10 py-5 rounded-full shadow-2xl hover:bg-[#24472f] transition-colors duration-300"
+                            className="magnetic-btn inline-block bg-argilla text-white font-heading font-semibold text-base md:text-lg px-8 sm:px-10 py-4 sm:py-5 rounded-full shadow-2xl hover:bg-[#24472f] transition-colors duration-300"
                         >
                             {cta.label}
                         </Link>
@@ -155,12 +156,19 @@ export default function Footer() {
 
 
             {/* Footer Links */}
-            <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="max-w-6xl mx-auto px-6 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
                 {/* Brand */}
                 <div className="flex flex-col gap-4">
-                    <span className="font-heading font-semibold text-2xl text-panna tracking-tight">
-                        Agriturismo Agape
-                    </span>
+                    <div className="flex items-center gap-3">
+                        <img
+                            src={logoGirasole}
+                            alt="Agape"
+                            className="w-12 h-12 rounded-full object-cover"
+                        />
+                        <span className="font-heading font-semibold text-2xl text-panna tracking-tight">
+                            Agriturismo Agape
+                        </span>
+                    </div>
                     <p className="font-sans text-sm text-panna/50 leading-relaxed max-w-xs">
                         Un luogo dove il tempo trova il suo ritmo naturale. Immersi tra boschi e colline del Lago di Garda.
                     </p>
