@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/appartamenti", "destination": "/index.html" },
+    { "source": "/appartamenti/:slug", "destination": "/index.html" },
+    { "source": "/galleria", "destination": "/index.html" },
+    { "source": "/contatti", "destination": "/index.html" },
+    { "source": "/territorio", "destination": "/index.html" },
+    { "source": "/local-guide", "destination": "/index.html" }
+  ]
+}
